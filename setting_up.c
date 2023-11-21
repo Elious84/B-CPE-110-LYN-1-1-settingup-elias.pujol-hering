@@ -25,9 +25,9 @@ void setting_up(int ac, char **av, arg_t *arg)
     } else {
         tableau_by_fichier(ac, av, arg);
     }
-    for (int x = 0; x < my_atoi(av[1]); x++) {
-        for (int y = 0; y < my_atoi(av[1]); y++) {
-            my_putchar(arg->tableau[x][y]);
+    for (int i = 0; arg->tableau[i] != NULL; i++) {
+        for (int x = 0; arg->tableau[i][x] != '\0'; x++) {
+            my_putchar(arg->tableau[i][x]);
         }
         my_putchar('\n');
     }
