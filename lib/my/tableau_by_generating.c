@@ -32,8 +32,7 @@ void tableau_by_generating(int ac, char **av, arg_t *arg)
     str = av[2];
     arg->tableau = (char **)malloc(my_atoi(av[1]) * sizeof(char *));
     for (int i = 0; i < my_atoi(av[1]); i++) {
-        arg->tableau[i] = (char *)malloc
-            ((10 * my_atoi(av[1]) + 1) * sizeof(char));
+        arg->tableau[i] = (char *)malloc(my_atoi(av[1]) + 1 * sizeof(char));
     }
     for (int x = 0; x < my_atoi(av[1]); x++) {
         for (int y = 0; y < my_atoi(av[1]); y++) {

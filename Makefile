@@ -44,6 +44,7 @@ SRC_LIB	= lib/my/my_printf.c \
 	lib/my/tableau_by_generating.c \
 	lib/my/my_atoi.c \
 	lib/my/my_strcat.c \
+	lib/my/trouve_carre.c \
 	lib/my/nombre_scient2.c
 
 SRC_MYLS	=	setting_up.c
