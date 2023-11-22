@@ -15,6 +15,16 @@
 #include "../../include/my.h"
 #include "../../include/setting_up.h"
 
+void tableau_by_fichiercond(int ac, char **av, arg_t *arg, int i)
+{
+    if (arg->buff[i] < 48 || arg->buff[i] > 57) {
+        exit(84);
+    } else {
+        arg->str_ligne[i] = arg->buff[i];
+        arg->i += 1;
+    }
+}
+
 void tableau_by_fichier2(int ac, char **av, arg_t *arg)
 {
     arg->element = 0;
@@ -46,8 +56,7 @@ void tableau_by_fichier(int ac, char **av, arg_t *arg)
     read(arg->fd, arg->buff, arg->size);
     arg->str_ligne = (char *)malloc(10 * sizeof(char));
     for (int i = 0; arg->buff[i] != '\n'; i++) {
-        arg->str_ligne[i] = arg->buff[i];
-        arg->i += 1;
+        tableau_by_fichiercond(ac, av, arg, i);
     }
     arg->str_ligne[arg->i] = '\0';
     arg->nbr_ligne = my_atoi(arg->str_ligne);

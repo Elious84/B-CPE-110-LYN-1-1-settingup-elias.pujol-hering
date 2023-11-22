@@ -13,11 +13,13 @@ typedef struct arg{
     int ordonnée;
     int size_carree;
     int size_tableau;
+    char *str_arg;
     int taille_ligne;
     int plus_grand_nbr;
     int i;
     int j;
     int fd;
+    int par;
     int ligne;
     int element;
     int size_ligne;
