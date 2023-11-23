@@ -15,6 +15,13 @@
 #include "../../include/my.h"
 #include "../../include/setting_up.h"
 
+void tableau_by_fichiercond3(int ac, char **av, arg_t *arg)
+{
+    if (arg->nbr_ligne != arg->size_ligne) {
+        exit(84);
+    }
+}
+
 void tableau_by_fichiercond(int ac, char **av, arg_t *arg, int i)
 {
     if (arg->buff[i] < 48 || arg->buff[i] > 57) {
@@ -34,6 +41,9 @@ void tableau_by_fichier2(int ac, char **av, arg_t *arg)
         arg->tableau[i] = (char *)malloc((arg->size_ligne + 1) * sizeof(char));
     }
     for (int i = arg->i + 1; i < arg->size; i++) {
+        if (arg->buff[i] != 'o' && arg->buff[i] != '.' && arg->buff[i] != '\n') {
+            exit(84);
+        }
         if (arg->buff[i] == '\n') {
             arg->tableau[arg->ligne][arg->element] = '\0';
             arg->ligne += 1;
@@ -64,5 +74,6 @@ void tableau_by_fichier(int ac, char **av, arg_t *arg)
     for (int i = arg->i + 1; arg->buff[i] != '\n'; i++) {
         arg->size_ligne += 1;
     }
+    tableau_by_fichiercond3(ac, av, arg);
     tableau_by_fichier2(ac, av, arg);
 }
