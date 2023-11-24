@@ -17,7 +17,7 @@
 
 void tableau_by_fichiercond3(int ac, char **av, arg_t *arg)
 {
-    if (arg->nbr_ligne != arg->size_ligne) {
+    if (arg->nbr_ligne != arg->ligne) {
         exit(84);
     }
 }
@@ -74,6 +74,6 @@ void tableau_by_fichier(int ac, char **av, arg_t *arg)
     for (int i = arg->i + 1; arg->buff[i] != '\n'; i++) {
         arg->size_ligne += 1;
     }
-    tableau_by_fichiercond3(ac, av, arg);
     tableau_by_fichier2(ac, av, arg);
+    tableau_by_fichiercond3(ac, av, arg);
 }
